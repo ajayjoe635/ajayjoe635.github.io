@@ -15,7 +15,7 @@
       --muted: #475569;
       --accent: #0284c7;
       --accent-secondary: #2563eb;
-      --accent-glow: rgba(2, 132, 199, 0.14);
+      --accent-glow: rgba(2, 132, 199, 0.16);
       --green: #059669;
       --nav-bg: rgba(248, 250, 252, 0.88);
       --card-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
@@ -34,7 +34,7 @@
         --muted: #9ca3af;
         --accent: #38bdf8;
         --accent-secondary: #60a5fa;
-        --accent-glow: rgba(56, 189, 248, 0.16);
+        --accent-glow: rgba(56, 189, 248, 0.18);
         --green: #34d399;
         --nav-bg: rgba(11, 17, 32, 0.88);
         --card-shadow: 0 6px 26px rgba(0, 0, 0, 0.38);
@@ -53,7 +53,7 @@
       --muted: #9ca3af;
       --accent: #38bdf8;
       --accent-secondary: #60a5fa;
-      --accent-glow: rgba(56, 189, 248, 0.16);
+      --accent-glow: rgba(56, 189, 248, 0.18);
       --green: #34d399;
       --nav-bg: rgba(11, 17, 32, 0.88);
       --card-shadow: 0 6px 26px rgba(0, 0, 0, 0.38);
@@ -105,7 +105,8 @@
       font-weight: 600;
       transition: border-color 0.2s, transform 0.15s;
     }
-    .theme-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .theme-btn:hover { border-color: var(--accent); transform: scale(1.04); }
+    .theme-btn:active { transform: scale(0.96); }
 
     /* Top Banner with Continuous Grid Drift */
     .top-banner {
@@ -145,8 +146,9 @@
       backdrop-filter: blur(5px);
       text-align: center;
       margin: 0 1rem;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.3s ease, transform 0.25s ease;
     }
+    .banner-tagline:hover { transform: scale(1.03); }
 
     /* Container & Profile Header */
     .container { max-width: 1060px; margin: 0 auto; padding: 0 1.5rem; }
@@ -171,7 +173,9 @@
       padding: 4px;
       background: var(--bg);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      transition: transform 0.25s ease;
     }
+    .avatar-wrap:hover { transform: scale(1.05); }
     .avatar-wrap img {
       width: 100%;
       height: 100%;
@@ -194,7 +198,9 @@
       font-size: 0.84rem;
       font-weight: 600;
       box-shadow: var(--card-shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
+    .status-pill:hover { transform: scale(1.03); border-color: var(--accent); }
     .pulse-dot {
       width: 9px;
       height: 9px;
@@ -225,12 +231,13 @@
       font-size: 0.92rem;
       cursor: pointer;
       border: none;
-      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
     }
-    .btn:hover { transform: translateY(-2px); text-decoration: none; }
+    .btn:hover { transform: translateY(-2px) scale(1.02); text-decoration: none; }
+    .btn:active { transform: translateY(0) scale(0.97); }
     .btn-primary {
       background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
       color: #ffffff;
@@ -244,7 +251,7 @@
     }
     .btn-secondary:hover { border-color: var(--accent); }
 
-    /* Sections (Always visible on every visit) */
+    /* Sections */
     section {
       padding: 4rem 0;
       border-bottom: 1px solid var(--border);
@@ -253,6 +260,18 @@
     h2 { font-size: 1.65rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.6rem; }
     h2::before { content: "//"; color: var(--accent); font-family: monospace; }
 
+    /* Always-On Staggered Scroll Reveal */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(22px) scale(0.985);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: calc(var(--i, 0) * 85ms);
+    }
+    .reveal-item.in-view {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
     /* About Card */
     .about-box {
       background: var(--surface);
@@ -260,9 +279,14 @@
       border-radius: 14px;
       padding: 2rem;
       box-shadow: var(--card-shadow);
-      transition: border-color 0.2s ease;
+      transition: border-color 0.2s ease, transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .about-box:hover { border-color: var(--accent); }
+    .about-box:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px) scale(1.01);
+      box-shadow: 0 12px 28px var(--accent-glow);
+    }
+    .about-box:active { transform: scale(0.995); }
     .about-box p { margin-bottom: 1.1rem; color: var(--text); font-size: 0.98rem; }
     .about-box p:last-child { margin-bottom: 0; }
     .about-list {
@@ -291,16 +315,17 @@
       font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
     }
     .filter-btn:hover, .filter-btn.active {
       background: var(--accent);
       color: #ffffff;
       border-color: var(--accent);
-      transform: translateY(-1px);
+      transform: translateY(-1px) scale(1.03);
     }
+    .filter-btn:active { transform: scale(0.96); }
 
-    /* Project Cards */
+    /* Project Cards with Hover Zoom + Click Feedback */
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
     .card {
       background: var(--surface);
@@ -308,15 +333,19 @@
       border-radius: 14px;
       padding: 1.6rem;
       box-shadow: var(--card-shadow);
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.24s ease, opacity 0.45s ease;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      cursor: pointer;
     }
-    .card:hover {
-      transform: translateY(-4px);
+    .card.in-view:hover {
+      transform: translateY(-5px) scale(1.022);
       border-color: var(--accent);
-      box-shadow: 0 12px 28px var(--accent-glow);
+      box-shadow: 0 14px 32px var(--accent-glow);
+    }
+    .card.in-view:active {
+      transform: translateY(-2px) scale(0.985);
     }
     .card.hidden { display: none; }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.6rem; margin-bottom: 0.65rem; }
@@ -336,7 +365,9 @@
       border-left: 3px solid var(--accent);
       overflow-x: auto;
       line-height: 1.45;
+      transition: border-color 0.2s ease;
     }
+    .card:hover .sneak-peek { border-left-color: var(--green); }
     .sneak-peek .cmd { color: #38bdf8; }
     .sneak-peek .ok { color: #34d399; }
 
@@ -352,15 +383,16 @@
     .peek-btn {
       background: var(--accent-glow);
       color: var(--accent);
-      border: 1px solid rgba(2, 132, 199, 0.25);
+      border: 1px solid rgba(2, 132, 199, 0.28);
       padding: 0.38rem 0.85rem;
       border-radius: 7px;
       font-size: 0.83rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
     }
-    .peek-btn:hover { background: var(--accent); color: #ffffff; transform: translateY(-1px); }
+    .peek-btn:hover { background: var(--accent); color: #ffffff; transform: scale(1.05); }
+    .peek-btn:active { transform: scale(0.95); }
     .gh-link { font-size: 0.84rem; font-weight: 600; color: var(--muted); }
     .gh-link:hover { color: var(--accent); text-decoration: none; }
 
@@ -374,9 +406,9 @@
       padding: 0.2rem 0.58rem;
       border-radius: 6px;
       font-family: monospace;
-      transition: border-color 0.15s ease;
+      transition: transform 0.15s ease, border-color 0.15s ease;
     }
-    .tag:hover { border-color: var(--accent); }
+    .tag:hover { border-color: var(--accent); transform: scale(1.05); }
 
     /* Certs */
     .cert-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
@@ -387,9 +419,10 @@
       padding: 1rem 1.2rem;
       border-radius: 10px;
       box-shadow: var(--card-shadow);
-      transition: transform 0.2s ease;
+      transition: transform 0.22s ease, border-color 0.22s ease;
     }
-    .cert-item:hover { transform: translateY(-2px); }
+    .cert-item.in-view:hover { transform: translateY(-3px) scale(1.025); border-color: var(--accent); }
+    .cert-item.in-view:active { transform: scale(0.98); }
     .cert-item strong { display: block; font-size: 0.98rem; }
     .cert-item span { font-size: 0.84rem; color: var(--muted); }
 
@@ -401,6 +434,11 @@
       border-radius: 14px;
       padding: 1.75rem;
       box-shadow: var(--card-shadow);
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .contact-info-card.in-view:hover, .contact-form-card.in-view:hover {
+      transform: translateY(-3px) scale(1.012);
+      border-color: var(--accent);
     }
     .form-group { margin-bottom: 1.1rem; }
     .form-group label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.4rem; }
@@ -429,11 +467,12 @@
       font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, transform 0.15s;
     }
-    .copy-email-btn:hover { border-color: var(--accent); }
+    .copy-email-btn:hover { border-color: var(--accent); transform: scale(1.03); }
+    .copy-email-btn:active { transform: scale(0.96); }
 
-    /* Sneak Peek / Write-Up Modal */
+    /* Sneak Peek Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -459,7 +498,7 @@
       animation: modalPop 0.2s ease;
     }
     @keyframes modalPop {
-      from { opacity: 0; transform: scale(0.95); }
+      from { opacity: 0; transform: scale(0.94); }
       to { opacity: 1; transform: scale(1); }
     }
     .modal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1rem; }
@@ -472,7 +511,10 @@
       border-radius: 8px;
       font-size: 1.1rem;
       cursor: pointer;
+      transition: transform 0.15s ease;
     }
+    .close-modal:hover { transform: scale(1.08); }
+    .close-modal:active { transform: scale(0.94); }
     .modal-body h4 { font-size: 0.95rem; color: var(--accent); margin: 1.1rem 0 0.4rem; text-transform: uppercase; letter-spacing: 0.5px; }
     .modal-body ul { margin-left: 1.25rem; color: var(--muted); font-size: 0.94rem; }
     .modal-body li { margin-bottom: 0.4rem; }
@@ -551,8 +593,8 @@
 
     <!-- About Section -->
     <section id="about">
-      <h2>About Me</h2>
-      <div class="about-box">
+      <h2 class="reveal-item" style="--i:0">About Me</h2>
+      <div class="about-box reveal-item" style="--i:1">
         <p>
           I'm an early-career security analyst focused on blue-team work: reading logs, triaging alerts, and separating
           real threats from noise. I hold <strong>CompTIA CySA+</strong>, <strong>CompTIA PenTest+</strong>, and
@@ -586,9 +628,9 @@
 
     <!-- Interactive Projects Section with Sneak Peeks -->
     <section id="projects">
-      <h2>Security Engineering &amp; Home Lab Projects</h2>
+      <h2 class="reveal-item" style="--i:0">Security Engineering &amp; Home Lab Projects</h2>
 
-      <div class="filter-bar">
+      <div class="filter-bar reveal-item" style="--i:1">
         <button class="filter-btn active" data-filter="all">All Projects (7)</button>
         <button class="filter-btn" data-filter="siem">SIEM &amp; Detection</button>
         <button class="filter-btn" data-filter="soar">SOAR &amp; Automation</button>
@@ -598,7 +640,7 @@
 
       <div class="grid-2" id="projectGrid">
         <!-- Project 1: Automated SOC SOAR Triage -->
-        <article class="card" data-category="soar siem">
+        <article class="card reveal-item" style="--i:0" data-category="soar siem" onclick="openModal('soar')">
           <div>
             <div class="card-top">
               <span class="meta">n8n • Python • Bash • CVE/NVD API</span>
@@ -619,14 +661,14 @@
               <span class="tag">NVD API</span>
             </div>
           </div>
-          <div class="card-actions">
+          <div class="card-actions" onclick="event.stopPropagation()">
             <button class="peek-btn" onclick="openModal('soar')">🔍 Sneak Peek</button>
             <a href="https://github.com/ajayjoe635/automated-soc-soar-triage" target="_blank" rel="noopener noreferrer" class="gh-link">View on GitHub ↗</a>
           </div>
         </article>
 
         <!-- Project 2: Router Firmware CWE Remediation -->
-        <article class="card" data-category="vuln">
+        <article class="card reveal-item" style="--i:1" data-category="vuln" onclick="openModal('firmware')">
           <div>
             <div class="card-top">
               <span class="meta">Embedded Security • CWE Analysis • Firmware</span>
@@ -647,14 +689,14 @@
               <span class="tag">Remediation</span>
             </div>
           </div>
-          <div class="card-actions">
+          <div class="card-actions" onclick="event.stopPropagation()">
             <button class="peek-btn" onclick="openModal('firmware')">🔍 Sneak Peek</button>
             <a href="https://github.com/ajayjoe635/router-firmware-cwe-remediation" target="_blank" rel="noopener noreferrer" class="gh-link">View on GitHub ↗</a>
           </div>
         </article>
 
         <!-- Project 3: Hybrid AD Sentinel & STIG Hardening -->
-        <article class="card" data-category="siem hardening">
+        <article class="card reveal-item" style="--i:2" data-category="siem hardening" onclick="openModal('sentinel')">
           <div>
             <div class="card-top">
               <span class="meta">Microsoft Sentinel • KQL • Windows Server 2025 DC</span>
@@ -675,14 +717,14 @@
               <span class="tag">DISA STIG</span>
             </div>
           </div>
-          <div class="card-actions">
+          <div class="card-actions" onclick="event.stopPropagation()">
             <button class="peek-btn" onclick="openModal('sentinel')">🔍 Sneak Peek</button>
             <a href="https://github.com/ajayjoe635/hybrid-ad-sentinel-stig-hardening" target="_blank" rel="noopener noreferrer" class="gh-link">View on GitHub ↗</a>
           </div>
         </article>
 
         <!-- Project 4: Windows Server 2025 Hardening Lab -->
-        <article class="card" data-category="hardening">
+        <article class="card reveal-item" style="--i:3" data-category="hardening" onclick="openModal('hardening')">
           <div>
             <div class="card-top">
               <span class="meta">Windows Server 2025 • HardeningKitty • GPO</span>
@@ -703,14 +745,14 @@
               <span class="tag">GPO</span>
             </div>
           </div>
-          <div class="card-actions">
+          <div class="card-actions" onclick="event.stopPropagation()">
             <button class="peek-btn" onclick="openModal('hardening')">🔍 Sneak Peek</button>
             <a href="https://github.com/ajayjoe635/windows-server-2025-hardening-lab" target="_blank" rel="noopener noreferrer" class="gh-link">View on GitHub ↗</a>
           </div>
         </article>
 
         <!-- Project 5: CyberDashboard -->
-        <article class="card" data-category="vuln soar">
+        <article class="card reveal-item" style="--i:4" data-category="vuln soar" onclick="openModal('cyberdashboard')">
           <div>
             <div class="card-top">
               <span class="meta">Python • Flask • Tenable Nessus API • MITRE</span>
@@ -731,14 +773,14 @@
               <span class="tag">MITRE ATT&amp;CK</span>
             </div>
           </div>
-          <div class="card-actions">
+          <div class="card-actions" onclick="event.stopPropagation()">
             <button class="peek-btn" onclick="openModal('cyberdashboard')">🔍 Sneak Peek</button>
             <a href="https://github.com/ajayjoe635/CyberDashboard" target="_blank" rel="noopener noreferrer" class="gh-link">View on GitHub ↗</a>
           </div>
         </article>
 
         <!-- Project 6: Wazuh SIEM & Custom XML Rules -->
-        <article class="card" data-category="siem">
+        <article class="card reveal-item" style="--i:5" data-category="siem" onclick="openModal('wazuh')">
           <div>
             <div class="card-top">
               <span class="meta">Wazuh SIEM • Sysmon • Custom XML Rules</span>
@@ -759,14 +801,14 @@
               <span class="tag">Alert Tuning</span>
             </div>
           </div>
-          <div class="card-actions">
+          <div class="card-actions" onclick="event.stopPropagation()">
             <button class="peek-btn" onclick="openModal('wazuh')">🔍 Sneak Peek</button>
             <a href="https://github.com/ajayjoe635/wazuh-powershell-detection-lab" target="_blank" rel="noopener noreferrer" class="gh-link">View on GitHub ↗</a>
           </div>
         </article>
 
-        <!-- Project 7: Splunk Keylogger Threat Hunting -->
-        <article class="card" data-category="siem">
+        <!-- Project 7: Splunk Keylogger Threat Hunting (Sneak Peek only) -->
+        <article class="card reveal-item" style="--i:6" data-category="siem" onclick="openModal('splunk')">
           <div>
             <div class="card-top">
               <span class="meta">Splunk SIEM • Sysmon • Custom Regex</span>
@@ -787,9 +829,8 @@
               <span class="tag">MITRE T1056.001</span>
             </div>
           </div>
-          <div class="card-actions">
-            <button class="peek-btn" onclick="openModal('splunk')">📄 Write-Up</button>
-            <span class="gh-link" style="opacity: 0.7;">Investigation Notes</span>
+          <div class="card-actions" onclick="event.stopPropagation()">
+            <button class="peek-btn" onclick="openModal('splunk')">🔍 Sneak Peek</button>
           </div>
         </article>
       </div>
@@ -797,9 +838,9 @@
 
     <!-- Skills Section -->
     <section id="skills">
-      <h2>Technical Stack &amp; Frameworks</h2>
+      <h2 class="reveal-item" style="--i:0">Technical Stack &amp; Frameworks</h2>
       <div class="grid-2">
-        <div class="card">
+        <div class="card reveal-item" style="--i:1">
           <h3>SIEM, EDR &amp; Log Analysis</h3>
           <div class="tags">
             <span class="tag">Microsoft Sentinel</span>
@@ -811,7 +852,7 @@
             <span class="tag">Google Chronicle</span>
           </div>
         </div>
-        <div class="card">
+        <div class="card reveal-item" style="--i:2">
           <h3>SOAR, Scripting &amp; Automation</h3>
           <div class="tags">
             <span class="tag">n8n</span>
@@ -824,7 +865,7 @@
             <span class="tag">Git / GitHub</span>
           </div>
         </div>
-        <div class="card">
+        <div class="card reveal-item" style="--i:3">
           <h3>Vulnerability &amp; Firmware Assessment</h3>
           <div class="tags">
             <span class="tag">Tenable Nessus</span>
@@ -836,7 +877,7 @@
             <span class="tag">HardeningKitty</span>
           </div>
         </div>
-        <div class="card">
+        <div class="card reveal-item" style="--i:4">
           <h3>Hardening, GRC &amp; IT Operations</h3>
           <div class="tags">
             <span class="tag">CIS Benchmarks</span>
@@ -853,33 +894,33 @@
 
     <!-- Credentials Section -->
     <section id="credentials">
-      <h2>Certifications &amp; Education</h2>
+      <h2 class="reveal-item" style="--i:0">Certifications &amp; Education</h2>
       <div class="cert-list">
-        <div class="cert-item">
+        <div class="cert-item reveal-item" style="--i:1">
           <strong>CompTIA CySA+</strong>
           <span>Cybersecurity Analyst</span>
         </div>
-        <div class="cert-item">
+        <div class="cert-item reveal-item" style="--i:2">
           <strong>CompTIA PenTest+</strong>
           <span>Penetration Testing &amp; Vulnerability Management</span>
         </div>
-        <div class="cert-item">
+        <div class="cert-item reveal-item" style="--i:3">
           <strong>ISC² Certified in Cybersecurity (CC)</strong>
           <span>Security Operations &amp; Access Controls</span>
         </div>
-        <div class="cert-item">
+        <div class="cert-item reveal-item" style="--i:4">
           <strong>Google Cybersecurity Certificate</strong>
           <span>SOC Tools, Python, Linux &amp; SQL</span>
         </div>
       </div>
 
       <div class="grid-2">
-        <div class="card">
+        <div class="card reveal-item" style="--i:5">
           <div class="meta">Expected May 2027 • 4.0 GPA</div>
           <h3>M.S. in Cybersecurity and Information Assurance</h3>
           <p>Western Governors University</p>
         </div>
-        <div class="card">
+        <div class="card reveal-item" style="--i:6">
           <div class="meta">Graduated May 2025 • 3.88 GPA</div>
           <h3>B.A.A.S. in Information Technology</h3>
           <p>University of North Texas — Concentrations in Cybersecurity, Cybercrime &amp; Business</p>
@@ -889,9 +930,9 @@
 
     <!-- Contact Section with Direct Form -->
     <section id="contact">
-      <h2>Contact Me</h2>
+      <h2 class="reveal-item" style="--i:0">Contact Me</h2>
       <div class="contact-grid">
-        <div class="contact-info-card">
+        <div class="contact-info-card reveal-item" style="--i:1">
           <h3 style="margin-bottom: 0.6rem;">Let's Connect</h3>
           <p style="color: var(--muted); font-size: 0.94rem; margin-bottom: 1rem;">
             Looking for <strong>SOC Analyst</strong>, <strong>Security Analyst</strong>, or
@@ -910,7 +951,7 @@
           <button class="copy-email-btn" id="copyEmailBtn">📋 Copy Email Address</button>
         </div>
 
-        <div class="contact-form-card">
+        <div class="contact-form-card reveal-item" style="--i:2">
           <h3 style="margin-bottom: 0.9rem;">Send a Direct Message</h3>
           <form action="https://formsubmit.co/ajoe26718@gmail.com" method="POST">
             <input type="hidden" name="_subject" value="New Portfolio Inquiry for Ajay Joe!" />
@@ -942,7 +983,7 @@
     &copy; 2026 Ajay Joe • Hosted on GitHub Pages
   </footer>
 
-  <!-- Interactive Project Sneak-Peek / Write-Up Modal -->
+  <!-- Interactive Project Sneak-Peek Modal -->
   <div class="modal-backdrop" id="projectModal" onclick="closeModalOnBackdrop(event)">
     <div class="modal-box">
       <div class="modal-header">
@@ -999,7 +1040,21 @@
       }
     });
 
-    // 3. Interactive Project Category Filtering
+    // 3. Always-On Staggered Scroll Reveal (replays whenever you scroll back & down or refresh)
+    const revealEls = document.querySelectorAll('.reveal-item');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+        } else {
+          entry.target.classList.remove('in-view');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // 4. Interactive Project Category Filtering
     const filterBtns = document.querySelectorAll('.filter-btn');
     const projectCards = document.querySelectorAll('#projectGrid .card');
 
@@ -1013,6 +1068,7 @@
           const cats = card.getAttribute('data-category');
           if (filter === 'all' || cats.includes(filter)) {
             card.classList.remove('hidden');
+            requestAnimationFrame(() => card.classList.add('in-view'));
           } else {
             card.classList.add('hidden');
           }
@@ -1020,7 +1076,7 @@
       });
     });
 
-    // 4. Project Sneak-Peek & Investigation Write-Up Data
+    // 5. Project Sneak-Peek Modal Data
     const projectDetails = {
       soar: {
         meta: "n8n • Python • Bash • CVE/NVD API • Discord Webhooks",
@@ -1104,24 +1160,19 @@
         `
       },
       splunk: {
-        meta: "Investigation Write-Up • Splunk Enterprise • Sysmon • Regex",
-        title: "Splunk Sysmon Threat Hunting Lab — Case Summary",
+        meta: "Splunk Enterprise • Sysmon • Regex • Sneak Peek",
+        title: "Splunk Sysmon Threat Hunting Lab",
         repo: "",
         html: `
-          <p>Short investigation write-up summarizing how a custom Sysmon log dataset was parsed and hunted in Splunk to isolate suspicious activity.</p>
-          <h4>1. Log Ingestion &amp; Event Breaking</h4>
+          <p>Sneak peek at how Windows Sysmon telemetry was ingested and hunted in Splunk to isolate suspicious activity.</p>
+          <h4>Log Ingestion &amp; Event Breaking</h4>
           <ul>
-            <li>Configured a custom <code>sysmon_text</code> sourcetype with regex line-breaking rules so multi-line Sysmon entries ingested cleanly as distinct events rather than merging together.</li>
+            <li>Configured a custom <code>sysmon_text</code> sourcetype with regex line-breaking rules so multi-line Sysmon entries ingested cleanly as distinct events.</li>
           </ul>
-          <h4>2. Hunting Workflow &amp; Noise Reduction (1,000+ Events)</h4>
+          <h4>Hunting &amp; Noise Reduction (1,000+ Events)</h4>
           <ul>
-            <li>Started broad across 1,000+ ingested Sysmon events, filtering out routine OS/service activity to focus on process creation and registry modification events.</li>
-            <li>Pivoted on anomalous process execution (<code>keylogger_directx.exe</code>) and correlated it with DirectInput-related registry changes.</li>
-          </ul>
-          <h4>3. MITRE ATT&amp;CK Mapping</h4>
-          <ul>
-            <li><strong>T1056.001 (Input Capture: Keylogging):</strong> Investigated potential keystroke capture behavior tied to the suspicious binary.</li>
-            <li><strong>T1112 (Modify Registry) &amp; T1204 (User Execution):</strong> Tracked registry modifications and user-driven execution context for analyst escalation.</li>
+            <li>Filtered 1,000+ Sysmon events down from routine OS noise to focus on process execution and registry modifications.</li>
+            <li>Spotted <code>keylogger_directx.exe</code> execution and DirectInput registry changes mapped to <strong>T1056.001</strong> (Input Capture), <strong>T1112</strong> (Modify Registry), and <strong>T1204</strong> (User Execution).</li>
           </ul>
         `
       }
@@ -1153,7 +1204,7 @@
       if (e.key === 'Escape') closeModal();
     });
 
-    // 5. Copy Email Button
+    // 6. Copy Email Button
     document.getElementById('copyEmailBtn').addEventListener('click', function () {
       navigator.clipboard.writeText('ajoe26718@gmail.com');
       this.textContent = '✅ Copied: ajoe26718@gmail.com';
@@ -1162,5 +1213,4 @@
   </script>
 
 </body>
-  
 </html>
