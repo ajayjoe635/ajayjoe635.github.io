@@ -15,7 +15,7 @@
       --muted: #475569;
       --accent: #0284c7;
       --accent-secondary: #2563eb;
-      --accent-glow: rgba(2, 132, 199, 0.12);
+      --accent-glow: rgba(2, 132, 199, 0.14);
       --green: #059669;
       --nav-bg: rgba(248, 250, 252, 0.88);
       --card-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
@@ -34,7 +34,7 @@
         --muted: #9ca3af;
         --accent: #38bdf8;
         --accent-secondary: #60a5fa;
-        --accent-glow: rgba(56, 189, 248, 0.15);
+        --accent-glow: rgba(56, 189, 248, 0.16);
         --green: #34d399;
         --nav-bg: rgba(11, 17, 32, 0.88);
         --card-shadow: 0 6px 26px rgba(0, 0, 0, 0.38);
@@ -53,7 +53,7 @@
       --muted: #9ca3af;
       --accent: #38bdf8;
       --accent-secondary: #60a5fa;
-      --accent-glow: rgba(56, 189, 248, 0.15);
+      --accent-glow: rgba(56, 189, 248, 0.16);
       --green: #34d399;
       --nav-bg: rgba(11, 17, 32, 0.88);
       --card-shadow: 0 6px 26px rgba(0, 0, 0, 0.38);
@@ -103,11 +103,11 @@
       cursor: pointer;
       font-size: 0.84rem;
       font-weight: 600;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, transform 0.15s;
     }
-    .theme-btn:hover { border-color: var(--accent); }
+    .theme-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
 
-    /* Top Banner */
+    /* Top Banner with Continuous Grid Drift */
     .top-banner {
       position: relative;
       height: 215px;
@@ -120,26 +120,32 @@
     .top-banner::before {
       content: "";
       position: absolute;
-      inset: 0;
+      inset: -30px;
       background-image:
-        linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px);
+        linear-gradient(to right, rgba(255,255,255,0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.07) 1px, transparent 1px);
       background-size: 30px 30px;
+      animation: gridDrift 16s linear infinite;
+    }
+    @keyframes gridDrift {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(30px, 30px); }
     }
     .banner-tagline {
       position: relative;
       z-index: 1;
-      color: rgba(255, 255, 255, 0.92);
+      color: rgba(255, 255, 255, 0.95);
       font-family: monospace;
       font-size: 0.95rem;
       letter-spacing: 1.2px;
-      padding: 0.45rem 1.1rem;
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 0.48rem 1.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.26);
       border-radius: 999px;
-      background: rgba(15, 23, 42, 0.4);
-      backdrop-filter: blur(4px);
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(5px);
       text-align: center;
       margin: 0 1rem;
+      transition: opacity 0.3s ease;
     }
 
     /* Container & Profile Header */
@@ -238,7 +244,7 @@
     }
     .btn-secondary:hover { border-color: var(--accent); }
 
-    /* Sections */
+    /* Sections (Always visible on every visit) */
     section {
       padding: 4rem 0;
       border-bottom: 1px solid var(--border);
@@ -254,7 +260,9 @@
       border-radius: 14px;
       padding: 2rem;
       box-shadow: var(--card-shadow);
+      transition: border-color 0.2s ease;
     }
+    .about-box:hover { border-color: var(--accent); }
     .about-box p { margin-bottom: 1.1rem; color: var(--text); font-size: 0.98rem; }
     .about-box p:last-child { margin-bottom: 0; }
     .about-list {
@@ -283,12 +291,13 @@
       font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all 0.2s ease;
     }
     .filter-btn:hover, .filter-btn.active {
       background: var(--accent);
       color: #ffffff;
       border-color: var(--accent);
+      transform: translateY(-1px);
     }
 
     /* Project Cards */
@@ -299,12 +308,16 @@
       border-radius: 14px;
       padding: 1.6rem;
       box-shadow: var(--card-shadow);
-      transition: transform 0.22s ease, border-color 0.22s ease;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
-    .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 28px var(--accent-glow);
+    }
     .card.hidden { display: none; }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.6rem; margin-bottom: 0.65rem; }
     .card .meta { font-size: 0.8rem; color: var(--accent); font-family: monospace; font-weight: 600; }
@@ -345,9 +358,9 @@
       font-size: 0.83rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all 0.2s ease;
     }
-    .peek-btn:hover { background: var(--accent); color: #ffffff; }
+    .peek-btn:hover { background: var(--accent); color: #ffffff; transform: translateY(-1px); }
     .gh-link { font-size: 0.84rem; font-weight: 600; color: var(--muted); }
     .gh-link:hover { color: var(--accent); text-decoration: none; }
 
@@ -361,7 +374,9 @@
       padding: 0.2rem 0.58rem;
       border-radius: 6px;
       font-family: monospace;
+      transition: border-color 0.15s ease;
     }
+    .tag:hover { border-color: var(--accent); }
 
     /* Certs */
     .cert-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
@@ -372,7 +387,9 @@
       padding: 1rem 1.2rem;
       border-radius: 10px;
       box-shadow: var(--card-shadow);
+      transition: transform 0.2s ease;
     }
+    .cert-item:hover { transform: translateY(-2px); }
     .cert-item strong { display: block; font-size: 0.98rem; }
     .cert-item span { font-size: 0.84rem; color: var(--muted); }
 
@@ -412,10 +429,11 @@
       font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
+      transition: border-color 0.2s;
     }
     .copy-email-btn:hover { border-color: var(--accent); }
 
-    /* Sneak Peek Modal */
+    /* Sneak Peek / Write-Up Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -493,7 +511,7 @@
 
   <!-- Professional Banner -->
   <header class="top-banner">
-    <div class="banner-tagline">SOC Operations • Threat Hunting • Vulnerability Remediation</div>
+    <div class="banner-tagline" id="bannerTagline">SOC Operations • Threat Hunting • Vulnerability Remediation</div>
   </header>
 
   <main class="container">
@@ -743,7 +761,7 @@
           </div>
           <div class="card-actions">
             <button class="peek-btn" onclick="openModal('wazuh')">🔍 Sneak Peek</button>
-            <a href="https://github.com/ajayjoe635" target="_blank" rel="noopener noreferrer" class="gh-link">GitHub Profile ↗</a>
+            <a href="https://github.com/ajayjoe635/wazuh-powershell-detection-lab" target="_blank" rel="noopener noreferrer" class="gh-link">View on GitHub ↗</a>
           </div>
         </article>
 
@@ -770,8 +788,8 @@
             </div>
           </div>
           <div class="card-actions">
-            <button class="peek-btn" onclick="openModal('splunk')">🔍 Sneak Peek</button>
-            <a href="https://github.com/ajayjoe635" target="_blank" rel="noopener noreferrer" class="gh-link">GitHub Profile ↗</a>
+            <button class="peek-btn" onclick="openModal('splunk')">📄 Write-Up</button>
+            <span class="gh-link" style="opacity: 0.7;">Investigation Notes</span>
           </div>
         </article>
       </div>
@@ -924,7 +942,7 @@
     &copy; 2026 Ajay Joe • Hosted on GitHub Pages
   </footer>
 
-  <!-- Interactive Project Sneak-Peek Modal -->
+  <!-- Interactive Project Sneak-Peek / Write-Up Modal -->
   <div class="modal-backdrop" id="projectModal" onclick="closeModalOnBackdrop(event)">
     <div class="modal-box">
       <div class="modal-header">
@@ -937,13 +955,30 @@
       <div class="modal-body" id="modalBody"></div>
       <div style="margin-top: 1.5rem; display: flex; justify-content: flex-end; gap: 0.75rem;">
         <button class="btn btn-secondary" onclick="closeModal()">Close</button>
-        <a id="modalRepoBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open GitHub Repo ↗</a>
+        <a id="modalRepoBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display: none;">Open GitHub Repo ↗</a>
       </div>
     </div>
   </div>
 
   <script>
-    // 1. Automatic Light/Dark Mode + Manual Override
+    // 1. Always-On Rotating Banner Tagline
+    const taglineEl = document.getElementById('bannerTagline');
+    const taglines = [
+      'SOC Operations • Threat Hunting • Vulnerability Remediation',
+      'KQL & Sysmon Detection • Custom Wazuh Rules • n8n SOAR',
+      'CIS & DISA STIG Hardening • Firmware CWE Analysis • Flask Triage'
+    ];
+    let tagIdx = 0;
+    setInterval(() => {
+      taglineEl.style.opacity = '0';
+      setTimeout(() => {
+        tagIdx = (tagIdx + 1) % taglines.length;
+        taglineEl.textContent = taglines[tagIdx];
+        taglineEl.style.opacity = '1';
+      }, 250);
+    }, 4500);
+
+    // 2. Automatic Light/Dark Mode + Manual Override
     const root = document.documentElement;
     const toggleBtn = document.getElementById('themeToggle');
     const modes = ['auto', 'light', 'dark'];
@@ -964,7 +999,7 @@
       }
     });
 
-    // 2. Interactive Project Category Filtering
+    // 3. Interactive Project Category Filtering
     const filterBtns = document.querySelectorAll('.filter-btn');
     const projectCards = document.querySelectorAll('#projectGrid .card');
 
@@ -985,7 +1020,7 @@
       });
     });
 
-    // 3. Project Sneak-Peek Modal Data
+    // 4. Project Sneak-Peek & Investigation Write-Up Data
     const projectDetails = {
       soar: {
         meta: "n8n • Python • Bash • CVE/NVD API • Discord Webhooks",
@@ -1058,7 +1093,7 @@
       wazuh: {
         meta: "Wazuh SIEM • Windows Event Logs • Custom XML",
         title: "Wazuh Endpoint Detection & Noise Reduction Lab",
-        repo: "https://github.com/ajayjoe635",
+        repo: "https://github.com/ajayjoe635/wazuh-powershell-detection-lab",
         html: `
           <p>Configured granular endpoint visibility and rule tuning in Wazuh to catch living-off-the-land execution while keeping alert volume manageable.</p>
           <h4>Implementation Details</h4>
@@ -1069,27 +1104,43 @@
         `
       },
       splunk: {
-        meta: "Splunk Enterprise • Sysmon • Regex",
-        title: "Splunk Sysmon Threat Hunting Lab",
-        repo: "https://github.com/ajayjoe635",
+        meta: "Investigation Write-Up • Splunk Enterprise • Sysmon • Regex",
+        title: "Splunk Sysmon Threat Hunting Lab — Case Summary",
+        repo: "",
         html: `
-          <p>Ingested and parsed raw Windows Sysmon telemetry in Splunk to investigate simulated credential-theft malware.</p>
-          <h4>Investigation Findings</h4>
+          <p>Short investigation write-up summarizing how a custom Sysmon log dataset was parsed and hunted in Splunk to isolate suspicious activity.</p>
+          <h4>1. Log Ingestion &amp; Event Breaking</h4>
           <ul>
-            <li><strong>Custom Ingestion:</strong> Wrote regex event-breaking rules for a custom <code>sysmon_text</code> sourcetype covering 1,000+ events.</li>
-            <li><strong>Threat Discovery:</strong> Identified <code>keylogger_directx.exe</code> process execution and DirectInput registry modification mapped to MITRE T1056.001, T1112, and T1204.</li>
+            <li>Configured a custom <code>sysmon_text</code> sourcetype with regex line-breaking rules so multi-line Sysmon entries ingested cleanly as distinct events rather than merging together.</li>
+          </ul>
+          <h4>2. Hunting Workflow &amp; Noise Reduction (1,000+ Events)</h4>
+          <ul>
+            <li>Started broad across 1,000+ ingested Sysmon events, filtering out routine OS/service activity to focus on process creation and registry modification events.</li>
+            <li>Pivoted on anomalous process execution (<code>keylogger_directx.exe</code>) and correlated it with DirectInput-related registry changes.</li>
+          </ul>
+          <h4>3. MITRE ATT&amp;CK Mapping</h4>
+          <ul>
+            <li><strong>T1056.001 (Input Capture: Keylogging):</strong> Investigated potential keystroke capture behavior tied to the suspicious binary.</li>
+            <li><strong>T1112 (Modify Registry) &amp; T1204 (User Execution):</strong> Tracked registry modifications and user-driven execution context for analyst escalation.</li>
           </ul>
         `
       }
     };
 
     const modal = document.getElementById('projectModal');
+    const modalRepoBtn = document.getElementById('modalRepoBtn');
+
     function openModal(key) {
       const data = projectDetails[key];
       document.getElementById('modalMeta').textContent = data.meta;
       document.getElementById('modalTitle').textContent = data.title;
       document.getElementById('modalBody').innerHTML = data.html;
-      document.getElementById('modalRepoBtn').href = data.repo;
+      if (data.repo) {
+        modalRepoBtn.href = data.repo;
+        modalRepoBtn.style.display = 'inline-flex';
+      } else {
+        modalRepoBtn.style.display = 'none';
+      }
       modal.classList.add('open');
     }
     function closeModal() {
@@ -1102,7 +1153,7 @@
       if (e.key === 'Escape') closeModal();
     });
 
-    // 4. Copy Email Button
+    // 5. Copy Email Button
     document.getElementById('copyEmailBtn').addEventListener('click', function () {
       navigator.clipboard.writeText('ajoe26718@gmail.com');
       this.textContent = '✅ Copied: ajoe26718@gmail.com';
