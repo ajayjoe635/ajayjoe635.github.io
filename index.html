@@ -852,4 +852,264 @@
         <div class="cert-item">
           <strong>Google Cybersecurity Certificate</strong>
           <span>SOC Tools, Python, Linux &amp; SQL</span>
-          
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="meta">Expected May 2027 • 4.0 GPA</div>
+          <h3>M.S. in Cybersecurity and Information Assurance</h3>
+          <p>Western Governors University</p>
+        </div>
+        <div class="card">
+          <div class="meta">Graduated May 2025 • 3.88 GPA</div>
+          <h3>B.A.A.S. in Information Technology</h3>
+          <p>University of North Texas — Concentrations in Cybersecurity, Cybercrime &amp; Business</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section with Direct Form -->
+    <section id="contact">
+      <h2>Contact Me</h2>
+      <div class="contact-grid">
+        <div class="contact-info-card">
+          <h3 style="margin-bottom: 0.6rem;">Let's Connect</h3>
+          <p style="color: var(--muted); font-size: 0.94rem; margin-bottom: 1rem;">
+            Looking for <strong>SOC Analyst</strong>, <strong>Security Analyst</strong>, or
+            <strong>Information Security Analyst</strong> opportunities (remote, hybrid, or relocation).
+            U.S. citizen eligible for clearance sponsorship.
+          </p>
+          <p style="font-size: 0.94rem; margin-bottom: 0.4rem;">
+            <strong>Email:</strong> <a href="mailto:ajoe26718@gmail.com">ajoe26718@gmail.com</a>
+          </p>
+          <p style="font-size: 0.94rem; margin-bottom: 0.4rem;">
+            <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/ajay-joe/" target="_blank" rel="noopener noreferrer">linkedin.com/in/ajay-joe</a>
+          </p>
+          <p style="font-size: 0.94rem; margin-bottom: 0.8rem;">
+            <strong>Location:</strong> Allen, Texas (DFW Metroplex)
+          </p>
+          <button class="copy-email-btn" id="copyEmailBtn">📋 Copy Email Address</button>
+        </div>
+
+        <div class="contact-form-card">
+          <h3 style="margin-bottom: 0.9rem;">Send a Direct Message</h3>
+          <form action="https://formsubmit.co/ajoe26718@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="New Portfolio Inquiry for Ajay Joe!" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="text" name="_honey" style="display:none" />
+
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" placeholder="Jane Doe" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Your Email (so I can reply)</label>
+              <input type="email" id="email" name="email" placeholder="jane@company.com" required />
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="4" placeholder="Hi Ajay, we'd love to chat about a SOC Analyst role..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+              Send Message to Ajay ✉️
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Ajay Joe • Hosted on GitHub Pages
+  </footer>
+
+  <!-- Interactive Project Sneak-Peek Modal -->
+  <div class="modal-backdrop" id="projectModal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <div class="meta" id="modalMeta" style="color: var(--accent); font-family: monospace; font-size: 0.84rem; font-weight: 600;"></div>
+          <h3 id="modalTitle" style="font-size: 1.4rem; margin-top: 0.2rem;"></h3>
+        </div>
+        <button class="close-modal" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div style="margin-top: 1.5rem; display: flex; justify-content: flex-end; gap: 0.75rem;">
+        <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+        <a id="modalRepoBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open GitHub Repo ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Automatic Light/Dark Mode + Manual Override
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById('themeToggle');
+    const modes = ['auto', 'light', 'dark'];
+    let modeIdx = 0;
+
+    toggleBtn.addEventListener('click', () => {
+      modeIdx = (modeIdx + 1) % modes.length;
+      const m = modes[modeIdx];
+      if (m === 'auto') {
+        root.removeAttribute('data-theme');
+        toggleBtn.textContent = '🌓 Auto';
+      } else if (m === 'light') {
+        root.setAttribute('data-theme', 'light');
+        toggleBtn.textContent = '☀️ Light';
+      } else {
+        root.setAttribute('data-theme', 'dark');
+        toggleBtn.textContent = '🌙 Dark';
+      }
+    });
+
+    // 2. Interactive Project Category Filtering
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('#projectGrid .card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-filter');
+
+        projectCards.forEach(card => {
+          const cats = card.getAttribute('data-category');
+          if (filter === 'all' || cats.includes(filter)) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 3. Project Sneak-Peek Modal Data
+    const projectDetails = {
+      soar: {
+        meta: "n8n • Python • Bash • CVE/NVD API • Discord Webhooks",
+        title: "Automated SOC SOAR Triage Pipeline",
+        repo: "https://github.com/ajayjoe635/automated-soc-soar-triage",
+        html: `
+          <p>Designed to simulate Tier-1 SOC alert enrichment and automated triage without manual copy-pasting across threat intel portals.</p>
+          <h4>Workflow Architecture</h4>
+          <ul>
+            <li><strong>Trigger &amp; Normalization:</strong> Webhook ingests raw JSON alert payloads and normalizes timestamps, hostnames, IPs, and CVE IDs via Python/Bash scripts.</li>
+            <li><strong>Threat Enrichment:</strong> Queries the NVD/CVE API automatically to pull CVSS v3.1 base scores, exploitability metrics, and patch references.</li>
+            <li><strong>Automated Routing:</strong> High/Critical alerts trigger rich Discord webhook embeds for immediate analyst action, while low-severity noise is logged for review.</li>
+          </ul>
+        `
+      },
+      firmware: {
+        meta: "Firmware Extraction • CWE Classification • Remediation",
+        title: "Router Firmware CWE Vulnerability & Remediation",
+        repo: "https://github.com/ajayjoe635/router-firmware-cwe-remediation",
+        html: `
+          <p>Conducted a structured security assessment of embedded router firmware to identify common IoT/SOHO weaknesses and document concrete fixes.</p>
+          <h4>Key Findings &amp; Remediation</h4>
+          <ul>
+            <li><strong>Root Filesystem Extraction:</strong> Unpacked firmware image layers to inspect startup scripts, web management binaries, and exposed network daemons.</li>
+            <li><strong>CWE Mapping:</strong> Categorized discovered flaws under CWE-798 (Hardcoded Credentials), CWE-78 (OS Command Injection vectors), and insecure plaintext management services.</li>
+            <li><strong>Hardening Guidance:</strong> Provided configuration patches, service restrictions, and input validation fixes for each vulnerability class.</li>
+          </ul>
+        `
+      },
+      sentinel: {
+        meta: "Microsoft Sentinel • KQL • Windows Server 2025 DC",
+        title: "Hybrid AD Sentinel Detection & STIG Hardening",
+        repo: "https://github.com/ajayjoe635/hybrid-ad-sentinel-stig-hardening",
+        html: `
+          <p>Built a hybrid Active Directory detection and hardening lab streaming Windows Server 2025 Domain Controller security telemetry into Microsoft Sentinel.</p>
+          <h4>Detection &amp; Hardening Highlights</h4>
+          <ul>
+            <li><strong>Noise Filtering:</strong> Tuned KQL queries across Event ID 4625 (Failed Logon), SMB, and RDP authentication logs to distinguish benign misconfigured service accounts from password-spraying attempts.</li>
+            <li><strong>Entity Correlation:</strong> Grouped anomalies by source IP, workstation name, and logon type (Type 3 Network vs. Type 10 RemoteInteractive).</li>
+            <li><strong>STIG Enforcement:</strong> Paired SIEM monitoring with DISA STIG Group Policy baselines to reduce attack surface at the domain level.</li>
+          </ul>
+        `
+      },
+      hardening: {
+        meta: "Windows Server 2025 • CIS Benchmarks • DISA STIG • HardeningKitty",
+        title: "Windows Server 2025 CIS / STIG Hardening Lab",
+        repo: "https://github.com/ajayjoe635/windows-server-2025-hardening-lab",
+        html: `
+          <p>Measured and systematically hardened a Windows Server 2025 environment against industry-standard security baselines.</p>
+          <h4>Results</h4>
+          <ul>
+            <li><strong>Baseline Audit:</strong> Ran HardeningKitty to establish an initial score of 93 passed checks.</li>
+            <li><strong>GPO Enforcement:</strong> Configured Group Policy Objects covering SMB signing, NTLMv2 enforcement, audit policies, and user rights assignments—raising passed checks to <strong>174</strong>.</li>
+          </ul>
+        `
+      },
+      cyberdashboard: {
+        meta: "Python • Flask • Tenable Nessus API • MITRE ATT&CK",
+        title: "CyberDashboard — Log & Vulnerability Triage App",
+        repo: "https://github.com/ajayjoe635/CyberDashboard",
+        html: `
+          <p>A lightweight analyst triage interface built with Python and Flask to centralize vulnerability scan findings and threat context.</p>
+          <h4>Capabilities</h4>
+          <ul>
+            <li><strong>API Integration:</strong> Pulls scan results from Tenable Nessus and maps high-risk CVEs to relevant MITRE ATT&amp;CK tactics and techniques.</li>
+            <li><strong>Prioritized Triage:</strong> Highlights exploitable vulnerabilities first so remediation teams focus on highest-impact fixes.</li>
+          </ul>
+        `
+      },
+      wazuh: {
+        meta: "Wazuh SIEM • Windows Event Logs • Custom XML",
+        title: "Wazuh Endpoint Detection & Noise Reduction Lab",
+        repo: "https://github.com/ajayjoe635",
+        html: `
+          <p>Configured granular endpoint visibility and rule tuning in Wazuh to catch living-off-the-land execution while keeping alert volume manageable.</p>
+          <h4>Implementation Details</h4>
+          <ul>
+            <li><strong>Deep Telemetry:</strong> Forwarded Windows Process Creation (Event ID 4688 with command-line auditing) and PowerShell Script Block Logging (Event ID 4104).</li>
+            <li><strong>Custom XML Rules:</strong> Authored child rules suppressing known administrative baseline scripts while escalating obfuscated or encoded PowerShell execution.</li>
+          </ul>
+        `
+      },
+      splunk: {
+        meta: "Splunk Enterprise • Sysmon • Regex",
+        title: "Splunk Sysmon Threat Hunting Lab",
+        repo: "https://github.com/ajayjoe635",
+        html: `
+          <p>Ingested and parsed raw Windows Sysmon telemetry in Splunk to investigate simulated credential-theft malware.</p>
+          <h4>Investigation Findings</h4>
+          <ul>
+            <li><strong>Custom Ingestion:</strong> Wrote regex event-breaking rules for a custom <code>sysmon_text</code> sourcetype covering 1,000+ events.</li>
+            <li><strong>Threat Discovery:</strong> Identified <code>keylogger_directx.exe</code> process execution and DirectInput registry modification mapped to MITRE T1056.001, T1112, and T1204.</li>
+          </ul>
+        `
+      }
+    };
+
+    const modal = document.getElementById('projectModal');
+    function openModal(key) {
+      const data = projectDetails[key];
+      document.getElementById('modalMeta').textContent = data.meta;
+      document.getElementById('modalTitle').textContent = data.title;
+      document.getElementById('modalBody').innerHTML = data.html;
+      document.getElementById('modalRepoBtn').href = data.repo;
+      modal.classList.add('open');
+    }
+    function closeModal() {
+      modal.classList.remove('open');
+    }
+    function closeModalOnBackdrop(e) {
+      if (e.target === modal) closeModal();
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // 4. Copy Email Button
+    document.getElementById('copyEmailBtn').addEventListener('click', function () {
+      navigator.clipboard.writeText('ajoe26718@gmail.com');
+      this.textContent = '✅ Copied: ajoe26718@gmail.com';
+      setTimeout(() => { this.textContent = '📋 Copy Email Address'; }, 2500);
+    });
+  </script>
+
+</body>
+  
+</html>
